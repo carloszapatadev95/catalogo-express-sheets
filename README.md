@@ -59,9 +59,20 @@ window.CONFIG = {
     telefono: '0412-1234567',
     ci: 'V-12.345.678'
   },
-  SHEET_CSV_URL: 'https://docs.google.com/spreadsheets/d/e/.../pub?output=csv'
+  SHEET_CSV_URL: 'https://docs.google.com/spreadsheets/d/e/.../pub?output=csv',
+  limiteProductos: 20                // tope de productos publicados; 0 = sin límite
 };
 ```
+
+### Límite de productos publicados
+
+`limiteProductos` es el número máximo de productos que se publican desde el Google Sheet. Pon ahí el número que corresponda a tu plan; usa `0` para no limitar.
+
+- `contarProductos(items)` cuenta los productos válidos leídos del CSV.
+- `puedePublicar(cantidad, limite)` comprueba si esa cantidad supera el límite.
+- `limitarProductos(items, limite)` devuelve como máximo `limite` productos, sin modificar la lista original.
+- Se aplica en `loadData()`, después de `sanitizeProducts()` y antes de renderizar. Si la hoja tiene más productos, se publican solo los primeros y aparece un aviso ámbar con el total del sheet y el límite.
+- ⚠️ La app es estática y solo **lee** el CSV: puede contar y recortar lo que muestra, pero **no puede impedir** que editen el Google Sheet ni que se agreguen filas allí. Para bloquear la hoja haría falta un Google Apps Script (`onEdit`/`onChange`) o un backend que controle las escrituras.
 
 ### Tasa BCV (prioridad)
 
@@ -75,7 +86,7 @@ window.CONFIG = {
 
 ### Para un nuevo cliente
 
-1. Edita `config.js` con sus datos (nombre, WhatsApp, Pago Móvil, enlace CSV).
+1. Edita `config.js` con sus datos (nombre, WhatsApp, Pago Móvil, enlace CSV y `limiteProductos`).
 2. Sube su propio CSV a Google Sheets y publícalo.
 3. Opcional: cambia el favicon/título.
 
@@ -105,6 +116,7 @@ Luego abre: `http://localhost:8000`
 
 ## 6) Características clave
 
+- **Límite de publicación**: `limiteProductos` en `config.js` controla cuántos productos del sheet se publican.
 - **Buscador** por nombre, marca o presentación (ej. escribe `1kg`, `500g`, `Café`).
 - **Categorías** filtrables (`Todos`, `Café`, `Alimentos`, `Bebidas`, `Limpieza`).
 - **QR de productos**: tarjetas con imagen, nombre, presentación, precio USD y Bs, y botón `+ Agregar`/`- [cantidad] +`.

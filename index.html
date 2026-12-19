@@ -63,6 +63,7 @@
             BCV: <span id="rateValue">--</span>
           </span>
           <span id="rateSource" class="text-[10px] text-slate-500">Actualizando...</span>
+          <span id="countBadge" class="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600">0 productos</span>
         </div>
 
         <!-- Buscador -->
@@ -86,6 +87,11 @@
 
     <!-- Contenido -->
     <main class="px-4 pt-5 pb-6 md:px-6">
+      <!-- Solo aparece si el Google Sheet supera el límite configurado -->
+      <div id="limitNotice" class="mb-4 hidden rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs font-semibold leading-snug text-amber-900">
+        <span aria-hidden="true">📌</span> <span id="limitNoticeText"></span>
+      </div>
+
       <div class="mb-4 flex items-end justify-between gap-3">
         <div>
           <h2 class="text-lg font-extrabold text-slate-900">Nuestros productos</h2>
@@ -181,7 +187,8 @@
       whatsapp: '',
       tasaPorDefecto: 0,   // 0 = usar solo la tasa BCV automática / del CSV
       pagoMovil: { banco: '-', telefono: '-', ci: '-' },
-      SHEET_CSV_URL: ''
+      SHEET_CSV_URL: '',
+      limiteProductos: 0   // 0 = sin límite; >0 = tope de productos publicados
     };
     const CONFIG = Object.assign({}, DEFAULT_CONFIG, window.CONFIG || {});
     CONFIG.pagoMovil = Object.assign({}, DEFAULT_CONFIG.pagoMovil, CONFIG.pagoMovil || {});
@@ -200,6 +207,7 @@
       search: '',
       category: 'Todos',
       categories: [],
+      limitInfo: null,           // { limite, total, publicados }
       rateInterval: null
     };
 
@@ -313,6 +321,48 @@
           };
         });
       return active;
+    }
+
+    // ---------- Conteo y límite de productos del Google Sheet ----------
+    function getLimiteProductos() {
+      const n = Number(CONFIG.limiteProductos);
+      return Number.isFinite(n) && n > 0 ? Math.floor(n) : 0; // 0 = sin límite
+    }
+
+    function contarProductos(items) {
+      return Array.isArray(items) ? items.length : 0;
+    }
+
+    // true cuando 'cantidad' de productos no supera el límite configurado.
+    function puedePublicar(cantidad, limite = getLimiteProductos()) {
+      const total = Math.max(0, Number(cantidad) || 0);
+      return limite === 0 || total <= limite;
+    }
+
+    // Nunca devuelve más productos que el límite (sin mutar el original).
+    function limitarProductos(items, limite = getLimiteProductos()) {
+      const list = Array.isArray(items) ? items : [];
+      if (puedePublicar(list.length, limite)) return list.slice();
+      return list.slice(0, limite);
+    }
+
+    function renderLimitInfo() {
+      const info = state.limitInfo || { limite: getLimiteProductos(), total: 0, publicados: 0 };
+      const badge = $('countBadge');
+      if (badge) {
+        badge.textContent = info.limite
+          ? info.publicados + '/' + info.limite + ' productos'
+          : info.publicados + ' productos';
+      }
+      const notice = $('limitNotice');
+      if (!notice) return;
+      const excede = info.limite > 0 && info.total > info.limite;
+      notice.classList.toggle('hidden', !excede);
+      if (excede) {
+        $('limitNoticeText').textContent =
+          'El Google Sheet tiene ' + info.total + ' productos, pero el límite configurado es ' +
+          info.limite + '. Solo se publican los primeros ' + info.publicados + '.';
+      }
     }
 
     function findRate(items) {
@@ -734,13 +784,20 @@
         try { items = await fetchCSV('./ejemplo-catalogo.csv'); } catch (_) {}
       }
 
+      const limite = getLimiteProductos();
       if (items.length) {
         const clean = sanitizeProducts(items);
-        if (clean.length) state.products = clean;
+        const total = contarProductos(clean);
+        const publicados = limitarProductos(clean, limite);
+        state.limitInfo = { limite, total, publicados: publicados.length };
+        if (publicados.length) state.products = publicados;
         state.sheetRate = findRate(items);
+      } else {
+        state.limitInfo = { limite, total: 0, publicados: 0 };
       }
 
       renderCategories();
+      renderLimitInfo();
       renderProducts();
 
       // Prioridad: Manual > Auto > Última guardada > Sheet > Sin tasa
@@ -753,6 +810,7 @@
       if (footerStoreName) footerStoreName.textContent = CONFIG.nombre || 'Mi Tienda';
       document.title = (CONFIG.nombre || 'Mi Tienda') + ' | Catálogo';
       updateWhatsAppLinks(); // funciona aunque falle la carga de datos
+      renderLimitInfo();
       bindEvents();
       loadData();
 
