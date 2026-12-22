@@ -1,0 +1,21 @@
+# Backup directories
+img-backup/
+_backup/
+backup/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node modules
+node_modules/
+
+# Environment
+.env
+.env.local
