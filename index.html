@@ -446,6 +446,7 @@
             <span class="h-1.5 w-1.5 rounded-full bg-[var(--wa)]"></span>
             BCV: <span id="rateValue">--</span>
           </span>
+          <span id="mesaBadge" class="hidden rounded-full bg-[var(--prim-soft)] px-1.5 py-0.5 text-[11px] font-bold text-[var(--prim-ink)]">Mesa</span>
           <span id="rateSource" class="text-[10px] text-slate-500">Actualizando...</span>
           <span id="countBadge" class="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600">0 platos disponibles</span>
         </div>
@@ -541,6 +542,20 @@
         </button>
 
         <div id="cartPanel" class="mt-3 hidden min-h-0 flex-1 flex-col border-t border-slate-200 pt-3">
+          <div class="mb-2 grid grid-cols-2 gap-2">
+            <label class="min-w-0">
+              <span class="block text-[9px] font-bold uppercase tracking-wide text-slate-500">Entrega</span>
+              <select id="deliverySelect" class="mt-0.5 w-full rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs font-bold text-slate-800 outline-none focus:border-[var(--prim)]"></select>
+            </label>
+            <label class="min-w-0">
+              <span class="block text-[9px] font-bold uppercase tracking-wide text-slate-500">Pago</span>
+              <select id="paymentSelect" class="mt-0.5 w-full rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs font-bold text-slate-800 outline-none focus:border-[var(--prim)]">
+                <option>Pago Móvil</option>
+                <option>Efectivo</option>
+                <option>Transferencia</option>
+              </select>
+            </label>
+          </div>
           <p class="mb-2 rounded-xl bg-[var(--prim-soft)] px-3 py-2 text-center text-[11px] font-semibold leading-snug text-[var(--prim-ink)] ring-1 ring-[var(--prim-soft)]">
             💳 Copia los datos de Pago Móvil · paga en tu app bancaria · envía el capture por WhatsApp.
           </p>
@@ -679,7 +694,9 @@
       category: 'Todos',
       categories: [],
       limitInfo: null,           // { limite, total, publicados }
-      rateInterval: null
+      rateInterval: null,
+      entrega: '',           // 'Mesa N' | 'Retiro en local' | 'Delivery (costo por confirmar)'
+      pago: 'Pago Móvil'     // 'Pago Móvil' | 'Efectivo' | 'Transferencia'
     };
 
     const $ = (id) => document.getElementById(id);
@@ -695,6 +712,15 @@
     function formatBs(n) {
       return 'Bs ' + (Number(n) || 0).toLocaleString('es-VE', {
         minimumFractionDigits: 2, maximumFractionDigits: 2
+      });
+    }
+
+    // Tasa exacta para mostrar (hasta 4 decimales, sin ceros de relleno):
+    // 949.2226 -> "949,2226" · 949 -> "949". Evita que el cliente calcule con
+    // una tasa distinta a la usada en los precios en Bs.
+    function formatRate(n) {
+      return (Number(n) || 0).toLocaleString('es-VE', {
+        minimumFractionDigits: 0, maximumFractionDigits: 4
       });
     }
 
@@ -1020,7 +1046,7 @@
 
     function renderRate() {
       const hasRate = Number.isFinite(state.rate) && state.rate > 0;
-      $('rateValue').textContent = hasRate ? formatBs(state.rate) : '—';
+      $('rateValue').textContent = hasRate ? 'Bs ' + formatRate(state.rate) : '—';
       $('rateSource').textContent = hasRate ? 'Fuente: ' + state.rateSource : 'Tasa BCV no disponible';
     }
 
@@ -1097,7 +1123,7 @@
           ? '<span class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-md bg-red-600/95 px-2 py-1 text-[10px] font-extrabold uppercase tracking-widest text-white shadow-md print:hidden">Agotado</span>'
           : '';
         const qtyBadge = qty > 0
-          ? '<span class="absolute bottom-2 right-2 flex h-6 min-w-6 items-center justify-center rounded-full bg-[var(--prim)] px-1.5 text-[11px] font-extrabold text-white shadow print:hidden">' + qty + '</span>'
+          ? '<span class="absolute bottom-1.5 right-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--prim)] px-1 text-[10px] font-extrabold text-white shadow print:hidden">' + qty + '</span>'
           : '';
         // Specs: columna "specs" (separada por |) o fallback con compatibilidad/marca/presentación.
         const specItems = (p.specs.length
@@ -1134,7 +1160,7 @@
         return '<article class="flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-[#E7E5E4] transition-shadow hover:shadow-md sm:rounded-3xl">' +
           '<div class="relative aspect-square lg:aspect-[5/5] shrink-0 overflow-hidden border-b border-slate-100 bg-slate-50/60">' +
           '<img src="' + escapeHTML(img) + '" alt="' + escapeHTML(p.nombre) + '" loading="lazy" ' +
-          'class="h-full w-full object-contain" ' +
+          'class="h-full w-full object-cover object-center" ' +
           'onerror="this.onerror=null;this.src=\'' + escapeHTML(fallbackImage(p.nombre)) + '\'">' +
           envioBadge + garantiaBadge + agotadoBadge + qtyBadge +
           '</div>' +
@@ -1276,10 +1302,71 @@
         showToast('No encontramos el plato ' + addValue + ' en el menú.', false);
       }
 
-      // Evita que un refresh vuelva a agregar el mismo producto.
+      // Evita que un refresh vuelva a agregar el mismo plato, conservando
+      // el resto de los parámetros de la URL (por ejemplo ?mesa=N).
       if (window.history && typeof window.history.replaceState === 'function') {
-        window.history.replaceState({}, '', window.location.pathname);
+        try {
+          const params = new URLSearchParams(window.location.search);
+          params.delete('add');
+          const qs = params.toString();
+          window.history.replaceState({}, '', window.location.pathname + (qs ? '?' + qs : ''));
+        } catch (_) {
+          window.history.replaceState({}, '', window.location.pathname);
+        }
       }
+    }
+
+    // ---------- Mesa por QR (?mesa=1..50), entrega y pago ----------
+    function getMesaFromUrl() {
+      try {
+        const n = Number(new URLSearchParams(window.location.search).get('mesa'));
+        if (Number.isInteger(n) && n >= 1 && n <= 50) return n;
+      } catch (_) {}
+      return null;
+    }
+
+    function saveCheckout() {
+      try {
+        localStorage.setItem('caney_checkout_v1', JSON.stringify({
+          entrega: state.entrega,
+          pago: state.pago
+        }));
+      } catch (_) {}
+    }
+
+    function loadCheckout() {
+      try {
+        const d = JSON.parse(localStorage.getItem('caney_checkout_v1') || '{}');
+        state.pago = typeof d.pago === 'string' ? d.pago : 'Pago Móvil';
+        state.entrega = typeof d.entrega === 'string' ? d.entrega : '';
+      } catch (_) {
+        state.pago = 'Pago Móvil';
+        state.entrega = '';
+      }
+    }
+
+    // Construye el selector de entrega: con ?mesa=N la preselecciona (el
+    // cliente puede cambiarla); sin ?mesa ofrece retiro o delivery sin recargos.
+    function buildDeliveryOptions() {
+      const mesa = getMesaFromUrl();
+      const select = $('deliverySelect');
+      if (select) {
+        const options = [];
+        if (mesa) options.push('Mesa ' + mesa);
+        options.push('Retiro en local', 'Delivery (costo por confirmar)');
+        select.innerHTML = options.map(o => '<option value="' + escapeHTML(o) + '">' + escapeHTML(o) + '</option>').join('');
+        let chosen = state.entrega;
+        if (!chosen || !options.includes(chosen)) chosen = mesa ? 'Mesa ' + mesa : 'Retiro en local';
+        select.value = chosen;
+        state.entrega = chosen;
+      }
+      const badge = $('mesaBadge');
+      if (badge) {
+        badge.textContent = 'Mesa ' + mesa;
+        badge.classList.toggle('hidden', !mesa);
+      }
+      const pay = $('paymentSelect');
+      if (pay && state.pago) pay.value = state.pago;
     }
 
     // ---------- WhatsApp / Pago Móvil ----------
@@ -1302,16 +1389,15 @@
       const totalBs = totalUsd * state.rate;
       const lines = ['Hola! Quiero hacer este pedido en *' + CONFIG.nombre + '*:', ''];
       items.forEach(it => {
-        const sub = it.product.precio * it.qty;
         const p = it.product;
-        const extra = [p.sku !== p.nombre ? p.sku : '', p.marca, p.presentacion].filter(Boolean).join(' ');
-        const compat = p.compatibilidad ? ' — ' + p.compatibilidad : '';
-        const label = (extra ? p.nombre + ' (' + extra + ')' : p.nombre) + compat;
-        lines.push('- ' + it.qty + ' × ' + label + ': ' + formatUSD(sub) + ' / ' + formatBs(sub * state.rate));
+        const sub = p.precio * it.qty;
+        const name = p.nombre + (p.presentacion ? ' (' + p.presentacion + ')' : '');
+        lines.push('- ' + it.qty + ' × ' + name + ': ' + formatUSD(sub) + ' / ' + formatBs(sub * state.rate));
       });
       lines.push('', 'Total: ' + formatUSD(totalUsd) + ' / ' + formatBs(totalBs));
-      lines.push('Tasa BCV usada: ' + formatBs(state.rate));
-      lines.push('', 'Te envío este pedido por WhatsApp y luego adjunto el capture del Pago Móvil. Gracias!');
+      lines.push('Tasa BCV usada: Bs ' + formatRate(state.rate));
+      lines.push('Entrega: ' + (state.entrega || 'Retiro en local'));
+      lines.push('Pago: ' + (state.pago || 'Pago Móvil'));
       return lines.join('\n');
     }
 
@@ -1424,6 +1510,21 @@
         });
       }
 
+      const deliverySelect = $('deliverySelect');
+      if (deliverySelect) {
+        deliverySelect.addEventListener('change', (e) => {
+          state.entrega = e.target.value;
+          saveCheckout();
+        });
+      }
+      const paymentSelect = $('paymentSelect');
+      if (paymentSelect) {
+        paymentSelect.addEventListener('change', (e) => {
+          state.pago = e.target.value;
+          saveCheckout();
+        });
+      }
+
       $('btnCopyPM').addEventListener('click', copyPagoMovil);
       $('btnOrder').addEventListener('click', sendOrder);
       const btnDownload = $('btnDownloadCatalog');
@@ -1470,6 +1571,8 @@
 
     function init() {
       applyTheme();
+      loadCheckout();          // recupera entrega/pago elegidos
+      buildDeliveryOptions();  // aplica ?mesa=N si vino por QR
       $('storeName').textContent = CONFIG.nombre || 'Mi Tienda';
       const footerStoreName = $('footerStoreName');
       if (footerStoreName) footerStoreName.textContent = CONFIG.nombre || 'Mi Tienda';
@@ -1513,7 +1616,7 @@
 
       const hasRate = Number.isFinite(state.rate) && state.rate > 0;
       const rateEl = $('printRate');
-      if (rateEl) rateEl.textContent = hasRate ? formatBs(state.rate) + ' / USD' : 'No disponible';
+      if (rateEl) rateEl.textContent = hasRate ? formatRate(state.rate) + ' / USD' : 'No disponible';
 
       const total = state.products.length;
       const countEl = $('printCount');
