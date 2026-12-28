@@ -17,18 +17,18 @@
 <meta property="og:url" content="https://carloszapatadev95.github.io/catalogo-express-sheets/">
 <meta property="og:title" content="El Caney de Chicho | Menú Digital">
 <meta property="og:description" content="Parrillas, pabellón criollo, hervidos y más. Mira los precios actualizados a tasa BCV y pide directo por WhatsApp.">
-<meta property="og:image" content="https://carloszapatadev95.github.io/catalogo-express-sheets/img/combo-emprendedor.jpeg">
-<meta property="og:image:secure_url" content="https://carloszapatadev95.github.io/catalogo-express-sheets/img/combo-emprendedor.jpeg">
-<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image" content="https://carloszapatadev95.github.io/catalogo-express-sheets/img/gran-parrillada-criolla.webp">
+<meta property="og:image:secure_url" content="https://carloszapatadev95.github.io/catalogo-express-sheets/img/gran-parrillada-criolla.webp">
+<meta property="og:image:type" content="image/webp">
 <meta property="og:image:width" content="1080">
 <meta property="og:image:height" content="1080">
-<meta property="og:image:alt" content="Menú Digital de El Caney de Chicho">
+<meta property="og:image:alt" content="Gran parrillada criolla de El Caney de Chicho">
 
 <!-- Twitter / X -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="El Caney de Chicho | Menú Digital">
 <meta name="twitter:description" content="Parrillas, pabellón criollo, hervidos y más. Mira los precios actualizados a tasa BCV y pide directo por WhatsApp.">
-<meta name="twitter:image" content="https://carloszapatadev95.github.io/catalogo-express-sheets/img/combo-emprendedor.jpeg">
+<meta name="twitter:image" content="https://carloszapatadev95.github.io/catalogo-express-sheets/img/gran-parrillada-criolla.webp">
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     /* Color principal configurable desde CONFIG.tema (config.js) */
@@ -1045,6 +1045,7 @@
         const text = normalize([
           p.nombre,
           p.nombreOriginal,
+          p.categoria,
           p.sku,
           p.compatibilidad,
           p.marca,
@@ -1363,6 +1364,11 @@
       const btnClearSearch = $('btnClearSearch');
       searchInput.addEventListener('input', (e) => {
         state.search = e.target.value || '';
+        // Al buscar, el buscador abarca todo el menú: resetea el filtro de categoría.
+        if (state.search && state.category !== 'Todos') {
+          state.category = 'Todos';
+          renderCategories();
+        }
         if (btnClearSearch) {
           btnClearSearch.classList.toggle('hidden', !state.search);
           btnClearSearch.classList.toggle('flex', !!state.search);
