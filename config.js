@@ -12,7 +12,7 @@
  */
 window.CONFIG = {
   // 1) Nombre del negocio (aparece en la cabecera y en el mensaje de pedido).
-  nombre: 'Bodega La Esquina',
+  nombre: 'El Caney de Chicho',
 
   // 2) WhatsApp en formato internacional, SIN "+" ni espacios.
   //    Ejemplo Venezuela: 58 + número => 584121234567
@@ -24,10 +24,10 @@ window.CONFIG = {
   //    Solo pon un número si quieres fijar una tasa manualmente.
   tasaPorDefecto: 0,
 
-  // 4) Color principal del catálogo (header, botones, chips y precios).
-  //    Usa 'azul', 'verde' o un hex como '#7c3aed'. Si el cliente no pide
-  //    nada, déjalo en 'azul' para no mezclar colores en la interfaz.
-  tema: 'azul',
+  // 4) Color principal del menú (header, botones, chips y precios).
+  //    Usa 'terracota', 'azul', 'verde' o un hex como '#7c3aed'.
+  //    'terracota' es el color de marca de El Caney de Chicho.
+  tema: 'terracota',
 
   // 5) Datos para Pago Móvil (se copian al pulsar "Copiar Pago Móvil").
   pagoMovil: {

@@ -3,40 +3,42 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bodega La Esquina | Catálogo Express</title>
+  <title>El Caney de Chicho | Menú Digital</title>
 
-  <meta name="description" content="Catálogo digital con precios en USD y Bs (tasa BCV), carrito y pedidos listos a WhatsApp con Pago Móvil.">
-  <meta name="theme-color" content="#1D4ED8">
+  <meta name="description" content="Parrillas, pabellón criollo, hervidos y más. Mira los precios actualizados a tasa BCV y pide directo por WhatsApp.">
+  <meta name="theme-color" content="#C2410C">
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
  <link rel="canonical" href="https://carloszapatadev95.github.io/catalogo-express-sheets/">
 
 <!-- Open Graph (WhatsApp, Facebook, LinkedIn) -->
-<meta property="og:site_name" content="Bodega La Esquina — Catálogo Express">
+<meta property="og:site_name" content="El Caney de Chicho — Menú Digital">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_VE">
 <meta property="og:url" content="https://carloszapatadev95.github.io/catalogo-express-sheets/">
-<meta property="og:title" content="Bodega La Esquina | Catálogo Express">
-<meta property="og:description" content="Pedidos listos a WhatsApp, precios en USD y Bs (tasa BCV) y Pago Móvil.">
+<meta property="og:title" content="El Caney de Chicho | Menú Digital">
+<meta property="og:description" content="Parrillas, pabellón criollo, hervidos y más. Mira los precios actualizados a tasa BCV y pide directo por WhatsApp.">
 <meta property="og:image" content="https://carloszapatadev95.github.io/catalogo-express-sheets/img/combo-emprendedor.jpeg">
 <meta property="og:image:secure_url" content="https://carloszapatadev95.github.io/catalogo-express-sheets/img/combo-emprendedor.jpeg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1080">
 <meta property="og:image:height" content="1080">
-<meta property="og:image:alt" content="Catálogo Express de Bodega La Esquina">
+<meta property="og:image:alt" content="Menú Digital de El Caney de Chicho">
 
 <!-- Twitter / X -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Bodega La Esquina | Catálogo Express">
-<meta name="twitter:description" content="Pedidos listos a WhatsApp, precios en USD y Bs (tasa BCV) y Pago Móvil.">
+<meta name="twitter:title" content="El Caney de Chicho | Menú Digital">
+<meta name="twitter:description" content="Parrillas, pabellón criollo, hervidos y más. Mira los precios actualizados a tasa BCV y pide directo por WhatsApp.">
 <meta name="twitter:image" content="https://carloszapatadev95.github.io/catalogo-express-sheets/img/combo-emprendedor.jpeg">
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     /* Color principal configurable desde CONFIG.tema (config.js) */
     :root {
-      --prim: #1d4ed8;
-      --prim-dark: color-mix(in srgb, var(--prim) 78%, #000);
+      --prim: #C2410C;                                   /* terracota / brasa */
+      --prim-dark: #9A3412;
       --prim-soft: color-mix(in srgb, var(--prim) 10%, #fff);
       --prim-ink: color-mix(in srgb, var(--prim) 72%, #000);
+      --wa: #15803D;                                     /* verde fresco / WhatsApp */
+      --wa-dark: #166534;
     }
     .brand-stripe {
       background: linear-gradient(90deg,
@@ -95,7 +97,7 @@
         margin: 0 0 7px;
         padding: 6px 12px;
         border-radius: 8px;
-        background: linear-gradient(90deg, #1e3a8a 0%, #1d4ed8 55%, #0891b2 100%);
+        background: linear-gradient(90deg, #7C2D12 0%, #C2410C 55%, #EA580C 100%);
         color: #fff;
         break-inside: avoid;
         page-break-inside: avoid;
@@ -104,7 +106,7 @@
       }
       .print-kicker {
         margin: 0 0 2px;
-        color: #bfdbfe;
+        color: #FED7AA;
         font-size: 8px;
         font-weight: 800;
         letter-spacing: .14em;
@@ -119,7 +121,7 @@
       }
       .print-subtitle {
         margin: 2px 0 0;
-        color: #dbeafe;
+        color: #FFEDD5;
         font-size: 8.5px;
         line-height: 1.3;
       }
@@ -137,7 +139,7 @@
         padding-bottom: 2px;
         border-bottom: 1px solid rgba(255, 255, 255, .25);
       }
-      .print-meta dt { color: #bfdbfe; font-weight: 600; }
+      .print-meta dt { color: #FED7AA; font-weight: 600; }
       .print-meta dd { margin: 0; color: #fff; font-weight: 800; text-align: right; }
 
       .print-grid {
@@ -156,7 +158,7 @@
         gap: 5px;
         min-width: 0;
         padding: 5px;
-        border: 1px solid #cbd5e1;
+        border: 1px solid #E7E5E4;
         border-radius: 7px;
         background: #fff;
         break-inside: avoid;
@@ -172,7 +174,7 @@
         width: 128px;
         overflow: hidden;
         border-radius: 4px;
-        background: #f8fafc;
+        background: #FAF7F2;
       }
       .print-card-media img {
         display: block;
@@ -198,7 +200,7 @@
       }
       .print-card-cat {
         overflow: hidden;
-        color: #047857;
+        color: #C2410C;
         font-size: 7px;
         font-weight: 800;
         letter-spacing: .04em;
@@ -240,7 +242,7 @@
       }
       .print-media-badge-left { left: 3px; }
       .print-media-badge-right { right: 3px; }
-      .print-media-badge-envio { background: #1d4ed8; }
+      .print-media-badge-envio { background: #C2410C; }
       .print-media-badge-garantia { background: #f59e0b; }
       .print-media-badge-agotado { background: #dc2626; }
       .print-card-specs {
@@ -257,7 +259,7 @@
         min-width: 0;
         white-space: nowrap;
       }
-      .print-card-specs li::before { content: "•"; color: #1d4ed8; flex-shrink: 0; }
+      .print-card-specs li::before { content: "•"; color: #C2410C; flex-shrink: 0; }
       .print-card-specs li span { overflow: hidden; text-overflow: ellipsis; }
       .print-card-prices {
         display: flex;
@@ -266,12 +268,12 @@
         gap: 4px;
         margin-top: auto;
         padding-top: 4px;
-        border-top: 1px solid #e2e8f0;
+        border-top: 1px solid #E7E5E4;
       }
-      .print-price-usd { color: #1d4ed8; font-size: 11.5px; font-weight: 800; }
+      .print-price-usd { color: #C2410C; font-size: 11.5px; font-weight: 800; }
       .print-price-bcv {
         margin-left: 2px;
-        color: #1d4ed8;
+        color: #C2410C;
         font-size: 6px;
         font-weight: 800;
         letter-spacing: .04em;
@@ -280,7 +282,7 @@
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
-      .print-price-bs { color: #047857; font-size: 8.1px; font-weight: 700; white-space: nowrap; }
+      .print-price-bs { color: #15803D; font-size: 8.1px; font-weight: 700; white-space: nowrap; }
 
       .print-card-actions {
         display: flex !important;
@@ -297,10 +299,10 @@
         justify-content: center;
         min-width: 0;
         padding: 2px 3px;
-        border: 1px solid #cbd5e1;
+        border: 1px solid #E7E5E4;
         border-radius: 3px;
         background: #fff;
-        color: #047857;
+        color: #15803D;
         font-size: 6.7px;
         font-weight: 800;
         line-height: 1.15;
@@ -316,9 +318,9 @@
       .print-global-cta {
         margin-top: 8px;
         padding: 6px 10px;
-        border: 1px solid #a7f3d0;
+        border: 1px solid #FED7AA;
         border-radius: 6px;
-        background: #ecfdf5;
+        background: #FFF7ED;
         text-align: center;
         break-inside: avoid;
         page-break-inside: avoid;
@@ -327,7 +329,7 @@
       }
       .print-global-cta a {
         display: inline-block;
-        color: #047857;
+        color: #C2410C;
         font-size: 8.5px;
         font-weight: 800;
         text-decoration: none;
@@ -340,9 +342,9 @@
         gap: 12px;
         margin-top: 6px;
         padding: 7px 9px;
-        border: 1px solid #cbd5e1;
+        border: 1px solid #E7E5E4;
         border-radius: 7px;
-        background: #f8fafc;
+        background: #FAF7F2;
         break-inside: avoid;
         page-break-inside: avoid;
       }
@@ -364,7 +366,7 @@
       .print-payment-grid dd { margin: 0; overflow: hidden; color: #0f172a; font-weight: 800; text-overflow: ellipsis; white-space: nowrap; }
       .print-extra-payments {
         margin: 3px 0 0;
-        color: #047857;
+        color: #15803D;
         font-size: 7px;
         font-weight: 800;
       }
@@ -400,8 +402,8 @@
     }
   </style>
 </head>
-<body class="bg-slate-100 text-slate-800 min-h-screen antialiased flex flex-col">
-  <div id="appScreen" class="screen-only mx-auto w-full max-w-md flex-1 bg-slate-50 shadow-xl md:max-w-6xl lg:max-w-7xl">
+<body class="bg-[#FAF7F2] text-[#292524] min-h-screen antialiased flex flex-col">
+  <div id="appScreen" class="screen-only mx-auto w-full max-w-md flex-1 bg-[#FAF7F2] shadow-xl md:max-w-6xl lg:max-w-7xl">
 
     <!-- Cabecera limpia y fija -->
     <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-md">
@@ -409,7 +411,7 @@
       <div class="px-3 pt-2 pb-2 sm:px-4 sm:pt-2.5 sm:pb-2 md:px-6">
         <div class="flex items-center justify-between gap-2">
           <div class="min-w-0">
-            <p class="text-[9px] font-bold uppercase tracking-[0.16em] text-[var(--prim)]">Catálogo de Productos</p>
+            <p class="text-[9px] font-bold uppercase tracking-[0.16em] text-[var(--prim)]">Menú Digital</p>
             <h1 id="storeName" class="truncate text-lg font-extrabold leading-tight text-slate-900 sm:text-xl">Mi Tienda</h1>
           </div>
           <div class="flex shrink-0 items-center gap-1.5">
@@ -419,17 +421,17 @@
               <span class="sm:hidden">Pago</span>
               <span class="hidden sm:inline">Copiar Pago Móvil</span>
             </button>
-            <button id="btnDownloadCatalog" type="button" aria-label="Descargar catálogo en PDF"
+            <button id="btnDownloadCatalog" type="button" aria-label="Descargar menú en PDF"
               class="inline-flex h-8 items-center gap-1 rounded-lg bg-white px-2 text-[11px] font-bold text-slate-700 shadow-sm ring-1 ring-slate-200 transition hover:bg-slate-50 active:scale-95 sm:h-9 sm:px-2.5 sm:text-xs print:hidden">
               <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M5 20h14"/>
               </svg>
               <span class="sm:hidden">PDF</span>
-              <span class="hidden sm:inline">Descargar catálogo</span>
+              <span class="hidden sm:inline">Descargar menú</span>
             </button>
             <a id="btnDirectWhatsApp" href="#" target="_blank" rel="noopener"
               aria-label="Pedir por WhatsApp"
-              class="inline-flex h-8 items-center justify-center gap-1.5 rounded-lg bg-[var(--prim)] px-2 text-[11px] font-bold text-white shadow-sm transition hover:bg-[var(--prim-dark)] active:scale-95 sm:h-9 sm:px-3 sm:text-xs print:hidden">
+              class="inline-flex h-8 items-center justify-center gap-1.5 rounded-lg bg-[var(--wa)] px-2 text-[11px] font-bold text-white shadow-sm transition hover:bg-[var(--wa-dark)] active:scale-95 sm:h-9 sm:px-3 sm:text-xs print:hidden">
               <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 sm:h-5 sm:w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M20.52 3.48A11.94 11.94 0 0012.02 0C5.39 0 .02 5.37.02 12c0 2.12.55 4.19 1.6 6.02L0 24l6.14-1.6A11.95 11.95 0 0012.02 24C18.65 24 24 18.63 24 12c0-3.2-1.25-6.21-3.48-8.52zM12.02 21.82c-1.86 0-3.68-.5-5.27-1.45l-.38-.22-3.64.95.97-3.55-.25-.37a9.8 9.8 0 01-1.51-5.18c0-5.43 4.42-9.85 9.86-9.85 2.63 0 5.1 1.03 6.96 2.9a9.79 9.79 0 012.89 6.95c0 5.43-4.42 9.82-9.83 9.82zm5.4-7.35c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
               </svg>
@@ -441,11 +443,11 @@
         <!-- Tasa BCV (debajo de los botones principales) -->
         <div class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px]">
           <span class="inline-flex items-center gap-1 rounded-full bg-[var(--prim-soft)] px-1.5 py-0.5 font-semibold text-[var(--prim-ink)]">
-            <span class="h-1.5 w-1.5 rounded-full bg-[var(--prim)]"></span>
+            <span class="h-1.5 w-1.5 rounded-full bg-[var(--wa)]"></span>
             BCV: <span id="rateValue">--</span>
           </span>
           <span id="rateSource" class="text-[10px] text-slate-500">Actualizando...</span>
-          <span id="countBadge" class="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600">0 referencias en stock</span>
+          <span id="countBadge" class="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600">0 platos disponibles</span>
         </div>
 
         <!-- Buscador -->
@@ -456,8 +458,12 @@
             </svg>
           </span>
           <input id="searchInput" type="search" inputmode="search" autocomplete="off"
-            placeholder="Buscar por SKU, marca o vehículo..."
-            class="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-sm font-medium text-slate-800 placeholder-slate-400 outline-none focus:border-[var(--prim)] focus:bg-white focus:ring-2 focus:ring-[var(--prim-soft)]">
+            placeholder="Buscar plato, parrilla o sopa..."
+            class="w-full rounded-xl border border-slate-200 bg-[#FAF7F2] py-2 pl-9 pr-9 text-sm font-medium text-slate-800 placeholder-slate-400 outline-none focus:border-[var(--prim)] focus:bg-white focus:ring-2 focus:ring-[var(--prim-soft)]">
+          <button id="btnClearSearch" type="button" aria-label="Limpiar búsqueda"
+            class="absolute right-2 top-1/2 hidden h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full bg-slate-200 text-xs font-extrabold text-slate-600 transition hover:bg-slate-300 active:scale-90">
+            ✕
+          </button>
         </div>
 
         <!-- Categorías -->
@@ -475,9 +481,9 @@
       </div>
 
       <div class="mb-4">
-        <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--prim)]">Catálogo curado</p>
+        <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--prim)]">Nuestra Carta</p>
         <div class="mt-0.5 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-          <h2 class="text-lg font-extrabold text-slate-900">Nuestros productos</h2>
+          <h2 class="text-lg font-extrabold text-[#292524]">Platos disponibles</h2>
           <p id="resultsLabel" class="text-xs font-medium text-slate-500">Cargando catálogo...</p>
         </div>
       </div>
@@ -489,10 +495,10 @@
       <!-- Solo aparece si una búsqueda/filtro no coincide (nunca en la demo inicial) -->
       <div id="emptyState" class="hidden mt-6 rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-10 text-center">
         <div class="text-4xl" aria-hidden="true">🔎</div>
-        <p class="mt-2 font-bold text-slate-800">No encontramos ese producto</p>
+        <p class="mt-2 font-bold text-[#292524]">No encontramos ese plato</p>
         <p class="mt-1 text-sm text-slate-500">Prueba con otra palabra o elige "Todos".</p>
         <button id="btnResetFilters" type="button" class="mt-4 rounded-xl bg-[var(--prim)] px-4 py-2 text-sm font-bold text-white hover:bg-[var(--prim-dark)]">
-          Ver todos los productos
+          Ver todo el menú
         </button>
       </div>
 
@@ -508,7 +514,7 @@
         <p id="footerExtra" class="mt-1 hidden text-[11px] text-slate-400"></p>
       </div>
       <div class="mt-3 border-t border-slate-100 pt-3 md:mt-0 md:border-t-0 md:pt-0 md:text-right print:hidden">
-        <p class="text-[11px] text-slate-400">¿Quieres un catálogo así para tu negocio? <a href="https://wa.me/584245791021" target="_blank" rel="noopener" class="font-semibold text-[var(--prim)] underline decoration-[var(--prim-soft)] underline-offset-2 hover:text-[var(--prim-dark)]">Escríbeme</a></p>
+        <p class="text-[11px] text-slate-400">¿Quieres un menú así para tu negocio? <a href="https://wa.me/584245791021" target="_blank" rel="noopener" class="font-semibold text-[var(--prim)] underline decoration-[var(--prim-soft)] underline-offset-2 hover:text-[var(--prim-dark)]">Escríbeme</a></p>
       </div>
     </div>
   </footer>
@@ -545,7 +551,7 @@
 
         <div id="cartOrderSection" class="mt-2 hidden border-t border-slate-200 pt-2">
           <button id="btnOrder" type="button"
-            class="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[var(--prim)] px-4 py-3.5 text-sm font-extrabold text-white shadow-sm hover:bg-[var(--prim-dark)] active:scale-95 transition">
+            class="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[var(--wa)] px-4 py-3.5 text-sm font-extrabold text-white shadow-sm hover:bg-[var(--wa-dark)] active:scale-95 transition">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M20.52 3.48A11.94 11.94 0 0012.02 0C5.39 0 .02 5.37.02 12c0 2.12.55 4.19 1.6 6.02L0 24l6.14-1.6A11.95 11.95 0 0012.02 24C18.65 24 24 18.63 24 12c0-3.2-1.25-6.21-3.48-8.52z"/>
             </svg>
@@ -565,21 +571,21 @@
   <section id="printDocument" class="print-document" aria-hidden="true">
     <header class="print-header">
       <div>
-        <p class="print-kicker" id="printStoreName">Bodega La Esquina</p>
-        <h1>Catálogo de Productos</h1>
+        <p class="print-kicker" id="printStoreName">El Caney de Chicho</p>
+        <h1>Menú Digital</h1>
         <p class="print-subtitle">Pedidos por WhatsApp · Precios en USD y Bs según tasa BCV</p>
       </div>
       <dl class="print-meta">
         <div><dt>Fecha</dt><dd id="printDate">—</dd></div>
         <div><dt>Tasa BCV</dt><dd id="printRate">—</dd></div>
-        <div><dt>Referencias</dt><dd id="printCount">0</dd></div>
+        <div><dt>Platos</dt><dd id="printCount">0</dd></div>
       </dl>
     </header>
 
     <div id="printGrid" class="print-grid"></div>
 
     <div class="print-global-cta">
-      <a href="https://carloszapatadev95.github.io/catalogo-express-sheets/">¿Vas a pedir varios productos? Ármalo en el carrito aquí →</a>
+      <a href="https://carloszapatadev95.github.io/catalogo-express-sheets/">¿Vas a pedir varios platos? Ármalo en el carrito aquí →</a>
     </div>
 
     <footer class="print-footer">
@@ -623,7 +629,7 @@
     const CATALOG_BASE_URL = 'https://carloszapatadev95.github.io/catalogo-express-sheets/';
 
     // ---------- Tema (color principal configurable desde config.js) ----------
-    const THEME_PRESETS = { azul: '#1d4ed8', verde: '#059669' };
+    const THEME_PRESETS = { terracota: '#C2410C', azul: '#1d4ed8', verde: '#059669' };
     function applyTheme() {
       const raw = String(CONFIG.tema || '').trim().toLowerCase();
       const color = THEME_PRESETS[raw] || (/^#[0-9a-f]{3,8}$/i.test(raw) ? raw : '');
@@ -634,6 +640,34 @@
     // CONFIG.SHEET_CSV_URL si está configurado, si no ./ejemplo-catalogo.csv.
 
     const RATE_CACHE_KEY = 'catalogo_bcv_rate_v1';
+    const CART_CACHE_KEY = 'caney_cart_v1';
+
+    // El carrito sobrevive recargas de página (localStorage).
+    function saveCart() {
+      try {
+        const data = Object.values(state.cart).map(it => ({ id: it.product.id, qty: it.qty }));
+        localStorage.setItem(CART_CACHE_KEY, JSON.stringify(data));
+      } catch (_) {
+        // Modo privado o almacenamiento restringido: no romper la app.
+      }
+    }
+
+    function loadCart() {
+      try {
+        const raw = localStorage.getItem(CART_CACHE_KEY);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        if (!Array.isArray(saved)) return;
+        state.cart = {};
+        saved.forEach(entry => {
+          const product = state.products.find(p => p.id === entry.id);
+          const qty = Number(entry.qty);
+          if (product && qty > 0 && !product.agotado) state.cart[product.id] = { product, qty };
+        });
+      } catch (_) {
+        state.cart = {};
+      }
+    }
 
     const state = {
       products: [],
@@ -797,7 +831,7 @@
           const status = String(item.activo ?? '').trim().toUpperCase();
           const name = cleanCatalogText(item.nombre);
           const price = toNumber(item.precio);
-          return status !== 'NO' && name !== '' && Number.isFinite(price) && price >= 0;
+          return status === 'SI' && name !== '' && Number.isFinite(price) && price >= 0;
         })
         .map((item, i) => {
           const rawName = cleanCatalogText(item.nombre);
@@ -859,7 +893,7 @@
       const badge = $('countBadge');
       if (badge) {
         const stock = Number(info.publicados) || 0;
-        badge.textContent = stock + (stock === 1 ? ' referencia en stock' : ' referencias en stock');
+        badge.textContent = stock + (stock === 1 ? ' plato disponible' : ' platos disponibles');
       }
       const notice = $('limitNotice');
       if (!notice) return;
@@ -867,7 +901,7 @@
       notice.classList.toggle('hidden', !excede);
       if (excede) {
         $('limitNoticeText').textContent =
-          'El Google Sheet tiene ' + info.total + ' referencias, pero el límite configurado es ' +
+          'El Google Sheet tiene ' + info.total + ' platos, pero el límite configurado es ' +
           info.limite + '. Solo se publican las primeras ' + info.publicados + '.';
       }
     }
@@ -1024,7 +1058,7 @@
     function fallbackImage(name) {
       const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400">' +
         '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
-        '<stop offset="0%" stop-color="#ecfdf5"/><stop offset="100%" stop-color="#d1fae5"/>' +
+        '<stop offset="0%" stop-color="#FFF7ED"/><stop offset="100%" stop-color="#FED7AA"/>' +
         '</linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/>' +
         '<text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" ' +
         'font-family="Arial,sans-serif" font-size="56">🛒</text></svg>';
@@ -1037,7 +1071,7 @@
       const isFiltered = state.category !== 'Todos' || state.search.trim() !== '';
       $('resultsLabel').textContent = isFiltered
         ? list.length + ' de ' + total + ' referencias'
-        : total + (total === 1 ? ' referencia en stock' : ' referencias en stock');
+        : total + (total === 1 ? ' plato disponible' : ' platos disponibles');
 
       if (!list.length) {
         $('productsGrid').innerHTML = '';
@@ -1096,7 +1130,7 @@
           '</div>' +
           '<p class="mt-1 text-[11px] font-semibold leading-none text-slate-500">' + formatBs(bs) + '</p>';
 
-        return '<article class="flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 transition-shadow hover:shadow-md sm:rounded-3xl">' +
+        return '<article class="flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-[#E7E5E4] transition-shadow hover:shadow-md sm:rounded-3xl">' +
           '<div class="relative aspect-square lg:aspect-[5/5] shrink-0 overflow-hidden border-b border-slate-100 bg-slate-50/60">' +
           '<img src="' + escapeHTML(img) + '" alt="' + escapeHTML(p.nombre) + '" loading="lazy" ' +
           'class="h-full w-full object-contain" ' +
@@ -1195,6 +1229,7 @@
       if (!state.cart[id]) state.cart[id] = { product, qty: 0 };
       state.cart[id].qty += delta;
       if (state.cart[id].qty <= 0) delete state.cart[id];
+      saveCart();
       renderProducts();
       renderCartBar();
     }
@@ -1230,11 +1265,12 @@
       } else if (product) {
         if (!state.cart[product.id]) state.cart[product.id] = { product, qty: 0 };
         state.cart[product.id].qty += 1;
+        saveCart();
         renderProducts();
         renderCartBar();
         showToast('Producto ' + (product.sku || product.nombre) + ' agregado al carrito');
       } else {
-        showToast('No encontramos el producto ' + addValue + ' en el catálogo.', false);
+        showToast('No encontramos el plato ' + addValue + ' en el menú.', false);
       }
 
       // Evita que un refresh vuelva a agregar el mismo producto.
@@ -1283,6 +1319,7 @@
 
       // La tienda vuelve al catálogo limpio sin recargar: el chat queda en otra pestaña.
       state.cart = {};
+      saveCart();
       renderProducts();
       renderCartBar();
       showToast('✅ Pedido enviado por WhatsApp. Adjunta el capture del Pago Móvil en el chat.');
@@ -1320,10 +1357,26 @@
 
     // ---------- Eventos e inicio ----------
     function bindEvents() {
-      $('searchInput').addEventListener('input', (e) => {
+      const searchInput = $('searchInput');
+      const btnClearSearch = $('btnClearSearch');
+      searchInput.addEventListener('input', (e) => {
         state.search = e.target.value || '';
+        if (btnClearSearch) {
+          btnClearSearch.classList.toggle('hidden', !state.search);
+          btnClearSearch.classList.toggle('flex', !!state.search);
+        }
         renderProducts();
       });
+      if (btnClearSearch) {
+        btnClearSearch.addEventListener('click', () => {
+          searchInput.value = '';
+          state.search = '';
+          btnClearSearch.classList.add('hidden');
+          btnClearSearch.classList.remove('flex');
+          renderProducts();
+          searchInput.focus();
+        });
+      }
 
       $('categoryChips').addEventListener('click', (e) => {
         const btn = e.target.closest('button[data-cat]');
@@ -1344,6 +1397,8 @@
         state.search = '';
         state.category = 'Todos';
         $('searchInput').value = '';
+        const clearBtn = $('btnClearSearch');
+        if (clearBtn) { clearBtn.classList.add('hidden'); clearBtn.classList.remove('flex'); }
         renderCategories();
         renderProducts();
       });
@@ -1393,6 +1448,8 @@
         state.limitInfo = { limite, total: 0, publicados: 0 };
       }
 
+      loadCart();  // recupera pedidos guardados antes de renderizar
+
       renderCategories();
       renderLimitInfo();
       renderProducts();
@@ -1408,7 +1465,7 @@
       $('storeName').textContent = CONFIG.nombre || 'Mi Tienda';
       const footerStoreName = $('footerStoreName');
       if (footerStoreName) footerStoreName.textContent = CONFIG.nombre || 'Mi Tienda';
-      document.title = (CONFIG.nombre || 'Mi Tienda') + ' | Catálogo';
+      document.title = (CONFIG.nombre || 'Mi Tienda') + ' | Menú Digital';
       updateWhatsAppLinks(); // funciona aunque falle la carga de datos
       renderLimitInfo();
       bindEvents();
@@ -1561,7 +1618,7 @@
 
     async function descargarCatalogoPDF() {
       if (!state.products.length) {
-        showToast('El catálogo aún está cargando. Intenta de nuevo en un momento.', false);
+        showToast('El menú aún está cargando. Intenta de nuevo en un momento.', false);
         return;
       }
 
