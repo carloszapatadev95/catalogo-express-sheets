@@ -525,9 +525,9 @@
         <button id="btnToggleCart" type="button" class="flex w-full items-center justify-between gap-3 text-left" aria-expanded="false" aria-controls="cartPanel">
           <div class="min-w-0">
             <p class="text-[11px] font-medium text-slate-500">
-              <span id="cartCount" class="font-extrabold text-slate-900">0</span> artículos
+              <span id="cartCount" class="font-extrabold text-slate-900">0</span> <span id="cartCountLabel">platos</span>
               <span class="ml-1 text-slate-400">·</span>
-              <span id="cartToggleLabel" class="ml-1 font-semibold text-[var(--prim)]">Ver pedido</span>
+              <span id="cartToggleLabel" class="ml-1 font-semibold text-[var(--prim)]">Ver selección</span>
             </p>
             <p class="truncate text-base font-extrabold text-slate-900">
               <span id="cartUsd">$0.00</span>
@@ -585,7 +585,7 @@
     <div id="printGrid" class="print-grid"></div>
 
     <div class="print-global-cta">
-      <a href="https://carloszapatadev95.github.io/catalogo-express-sheets/">¿Vas a pedir varios platos? Ármalo en el carrito aquí →</a>
+      <a href="https://carloszapatadev95.github.io/catalogo-express-sheets/">¿Vas a pedir varios platos? Haz tu selección aquí →</a>
     </div>
 
     <footer class="print-footer">
@@ -1119,7 +1119,7 @@
           : '<div class="mt-2 flex h-10 items-center justify-between gap-1 rounded-xl bg-[var(--prim-soft)] p-1 ring-1 ring-[var(--prim-soft)] print:hidden">' +
             '<button type="button" data-action="minus" data-id="' + escapeHTML(p.id) + '" aria-label="Quitar uno" ' +
             'class="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-lg font-extrabold text-[var(--prim-ink)] shadow-sm hover:bg-[var(--prim-soft)]">−</button>' +
-            '<span class="truncate text-xs font-extrabold text-[var(--prim-ink)] sm:text-sm">' + qty + ' en carrito</span>' +
+            '<span class="truncate text-xs font-extrabold text-[var(--prim-ink)] sm:text-sm">' + qty + (qty === 1 ? ' elegido' : ' elegidos') + '</span>' +
             '<button type="button" data-action="plus" data-id="' + escapeHTML(p.id) + '" aria-label="Agregar uno" ' +
             'class="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--prim)] text-lg font-extrabold text-white shadow-sm hover:bg-[var(--prim-dark)]">+</button>' +
             '</div>';
@@ -1153,7 +1153,7 @@
       if (!list) return;
       const items = Object.values(state.cart);
       if (!items.length) {
-        list.innerHTML = '<p class="py-3 text-center text-sm text-slate-500">Tu carrito está vacío.</p>';
+        list.innerHTML = '<p class="py-3 text-center text-sm text-slate-500">Aún no has elegido platos.</p>';
         return;
       }
       list.innerHTML = items.map(it => {
@@ -1188,7 +1188,7 @@
       // Barra compacta: el botón "Pedir por WhatsApp" solo aparece al abrir el panel.
       if (orderSection) orderSection.classList.toggle('hidden', !open);
       if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if (label) label.textContent = open ? 'Ocultar detalle' : 'Ver pedido';
+      if (label) label.textContent = open ? 'Ocultar selección' : 'Ver selección';
       if (icon) icon.style.transform = open ? 'rotate(180deg)' : '';
     }
 
@@ -1205,6 +1205,8 @@
       const totalBs = totalUsd * state.rate;
 
       $('cartCount').textContent = count;
+      const countLabel = $('cartCountLabel');
+      if (countLabel) countLabel.textContent = count === 1 ? 'plato' : 'platos';
       $('cartUsd').textContent = formatUSD(totalUsd);
       $('cartBs').textContent = formatBs(totalBs);
 
@@ -1223,7 +1225,7 @@
       const product = state.products.find(p => p.id === id);
       if (!product) return;
       if (delta > 0 && product.agotado) {
-        showToast('Producto ' + (product.sku || product.nombre) + ' está agotado.', false);
+        showToast('El plato ' + (product.sku || product.nombre) + ' está agotado.', false);
         return;
       }
       if (!state.cart[id]) state.cart[id] = { product, qty: 0 };
@@ -1261,14 +1263,14 @@
 
       const product = findProductForAdd(addValue);
       if (product && product.agotado) {
-        showToast('Producto ' + (product.sku || product.nombre) + ' está agotado.', false);
+        showToast('El plato ' + (product.sku || product.nombre) + ' está agotado.', false);
       } else if (product) {
         if (!state.cart[product.id]) state.cart[product.id] = { product, qty: 0 };
         state.cart[product.id].qty += 1;
         saveCart();
         renderProducts();
         renderCartBar();
-        showToast('Producto ' + (product.sku || product.nombre) + ' agregado al carrito');
+        showToast('Plato ' + (product.sku || product.nombre) + ' agregado a tu selección');
       } else {
         showToast('No encontramos el plato ' + addValue + ' en el menú.', false);
       }
@@ -1304,7 +1306,7 @@
         const extra = [p.sku !== p.nombre ? p.sku : '', p.marca, p.presentacion].filter(Boolean).join(' ');
         const compat = p.compatibilidad ? ' — ' + p.compatibilidad : '';
         const label = (extra ? p.nombre + ' (' + extra + ')' : p.nombre) + compat;
-        lines.push('- ' + label + ' x' + it.qty + ': ' + formatUSD(sub) + ' / ' + formatBs(sub * state.rate));
+        lines.push('- ' + it.qty + ' × ' + label + ': ' + formatUSD(sub) + ' / ' + formatBs(sub * state.rate));
       });
       lines.push('', 'Total: ' + formatUSD(totalUsd) + ' / ' + formatBs(totalBs));
       lines.push('Tasa BCV usada: ' + formatBs(state.rate));
@@ -1587,7 +1589,7 @@
       const addHref = CATALOG_BASE_URL + '?add=' + encodeURIComponent(p.sku || p.id);
       const actions = '<div class="print-card-actions hidden print:flex">' +
         '<a href="' + escapeHTML(waHref) + '" target="_blank" rel="noopener">WhatsApp</a>' +
-        '<a href="' + escapeHTML(addHref) + '" target="_blank" rel="noopener">Al carrito</a>' +
+        '<a href="' + escapeHTML(addHref) + '" target="_blank" rel="noopener">Elegir</a>' +
         '</div>';
 
       return '<article class="print-card">' +
