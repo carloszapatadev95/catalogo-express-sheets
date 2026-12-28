@@ -24,20 +24,31 @@ window.CONFIG = {
   //    Solo pon un número si quieres fijar una tasa manualmente.
   tasaPorDefecto: 0,
 
-  // 4) Datos para Pago Móvil (se copian al pulsar "Copiar Pago Móvil").
+  // 4) Color principal del catálogo (header, botones, chips y precios).
+  //    Usa 'azul', 'verde' o un hex como '#7c3aed'. Si el cliente no pide
+  //    nada, déjalo en 'azul' para no mezclar colores en la interfaz.
+  tema: 'azul',
+
+  // 5) Datos para Pago Móvil (se copian al pulsar "Copiar Pago Móvil").
   pagoMovil: {
     banco: 'BNC (0191)',   // Ej.: Banesco (0134), Mercantil (0105)
     telefono: '0424-5791021',  // Teléfono asociado a la cuenta
     ci: 'V-15.041.888'         // CI/RIF del titular
   },
 
-  // 5) Enlace CSV publicado desde Google Sheets.
+  // 6) Enlace CSV publicado desde Google Sheets.
   //    Si está vacío, con placeholder o falla, la app usa
   //    automáticamente "./ejemplo-catalogo.csv" para la demo.
   SHEET_CSV_URL: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRsMwmTRRt2fmsiTrHq2ZuNk5LNFIBxw9Lhps9U1Fok15qxeNSenjcPEtsHoXw3wF88w0ExLFb-erxX/pub?gid=73233884&single=true&output=csv',
 
-  // 6) Límite de productos publicados desde el Google Sheet.
+  // 7) Límite de productos publicados desde el Google Sheet.
   //    Pon el número de tu plan (ej. 20). La app cuenta los productos del
   //    CSV y nunca publica más de este número. Usa 0 para sin límite.
-  limiteProductos: 25
+  limiteProductos: 25,
+
+  // 8) Contacto adicional (opcional, aparece en el PDF y el footer).
+  //    Déjalos vacíos si el cliente no los tiene.
+  instagram: '',       // ej. '@bodegalaesquina'
+  direccion: '',       // ej. 'Av. Principal, La Esquina'
+  metodosPago: ''      // ej. 'Efectivo · Zelle · Pago Móvil' (string o array)
 };

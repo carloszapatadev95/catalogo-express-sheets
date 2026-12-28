@@ -26,10 +26,15 @@ Micro-aplicación web **estática** (un solo archivo `index.html`) para pequeño
 | `tasa` | No (usa fallback) | Tasa BCV (Bs por 1 USD) para este producto. Se muestra en USD y Bs. |
 | `presentacion` | No | Medida/empaque (`500g`, `1kg`, `1L`, `Paquete x6`). Aparece como pill en la tarjeta y en el mensaje de pedido. |
 | `marca` | No | Marca del producto. Se muestra como texto discreto en la tarjeta y en el mensaje de pedido. |
+| `sku` / `codigo` | No | Código del producto. Habilita el agregado directo por enlace (`?add=SKU`). |
+| `envio` | No | `SI` muestra el badge "Envío gratuito" en la tarjeta (web y PDF). |
+| `garantia` | No | Días de garantía (`30` → sello "Garantía 30 días" en ámbar). |
+| `specs` | No | Especificaciones en viñetas, separadas por `\|`. Si falta, se usan compatibilidad/marca/presentación. |
+| `agotado` | No | `SI` muestra la etiqueta "AGOTADO" y deshabilita el botón "Agregar". |
 
 > **Ejemplo de fila:** `Café molido,4.75,Café,https://..,SI,940.00,500g`
 
-> **Nota:** `marca` e `presentacion` son soportadas pero opcionales. Si no vienen en el CSV, la app funciona igual.
+> **Nota:** `marca`, `presentacion`, `sku`, `envio`, `garantia`, `specs` y `agotado` son soportadas pero opcionales. Si no vienen en el CSV, la app funciona igual.
 
 ## 2) Publicar el catálogo en Google Sheets
 
@@ -119,10 +124,13 @@ Luego abre: `http://localhost:8000`
 - **Límite de publicación**: `limiteProductos` en `config.js` controla cuántos productos del sheet se publican.
 - **Buscador** por nombre, marca o presentación (ej. escribe `1kg`, `500g`, `Café`).
 - **Categorías** filtrables (`Todos`, `Café`, `Alimentos`, `Bebidas`, `Limpieza`).
-- **QR de productos**: tarjetas con imagen, nombre, presentación, precio USD y Bs, y botón `+ Agregar`/`- [cantidad] +`.
-- **Carrito** persistente: ítems, subtotales USD/Bs, botón flotante para enviar por WhatsApp.
-- **Copiar Pago Móvil**: muestra Banco, Teléfono y CI/RIF con aviso verde.
+- **Tarjetas estilo retail**: imagen grande, precio protagonista en USD con sello `BCV`, equivalente en Bs, especificaciones en viñetas y badges opcionales (Envío gratuito, Garantía, AGOTADO).
+- **Carrito** persistente: ítems, subtotales USD/Bs, barra compacta contraída y botón flotante para enviar por WhatsApp.
+- **Copiar Pago Móvil**: muestra Banco, Teléfono y CI/RIF con aviso.
 - **Envío por WhatsApp**: mensaje limpio con producto, cantidad, subtotales, tasa usada y aviso de adjuntar capture.
+- **`?add=SKU`**: agrega un producto al carrito por enlace (busca por SKU, id o nombre) y limpia la URL.
+- **PDF de 2 páginas**: botón "Descargar catálogo" genera un catálogo A4 imprimible con tarjetas horizontales, imagen grande, precio USD BCV, enlaces de WhatsApp y de carrito por producto, CTA global y datos de Pago Móvil.
+- **Color configurable**: `tema` en `config.js` (`'azul'`, `'verde'` o un hex) unifica botones, chips, precios y WhatsApp. Contacto opcional: `instagram`, `direccion`, `metodosPago`.
 
 ## 7) Footer
 
