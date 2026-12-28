@@ -15,8 +15,8 @@ window.CONFIG = {
   nombre: 'El Caney de Chicho',
 
   // 2) WhatsApp en formato internacional, SIN "+" ni espacios.
-  //    Ejemplo Venezuela: 58 + número => 584121234567
-  whatsapp: '584245791021',
+  //    Ejemplo Venezuela: 58 + número => 584120971019
+  whatsapp: '584120971019',
 
   // 3) Tasa BCV de respaldo (Bs por 1 USD).
   //    Déjala en 0 para usar SIEMPRE la tasa BCV real:
@@ -32,8 +32,8 @@ window.CONFIG = {
   // 5) Datos para Pago Móvil (se copian al pulsar "Copiar Pago Móvil").
   pagoMovil: {
     banco: 'BNC (0191)',   // Ej.: Banesco (0134), Mercantil (0105)
-    telefono: '0424-5791021',  // Teléfono asociado a la cuenta
-    ci: 'V-15.041.888'         // CI/RIF del titular
+    telefono: '0412-0971019',  // Teléfono asociado a la cuenta
+    ci: 'V-16.011.458'         // CI/RIF del titular
   },
 
   // 6) Enlace CSV publicado desde Google Sheets.
